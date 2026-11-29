@@ -94,6 +94,19 @@ function ProjectContent({ project }) {
             </div>
             <VideoEmbed video={project.video} />
             <p className="description">{project.description}</p>
+            {project.sections?.map((section) => (
+                <section className="project-section" key={section.title}>
+                    <h2>{section.title}</h2>
+                    {section.body && <p>{section.body}</p>}
+                    {section.bullets && <ul>{section.bullets.map((item) => <li key={item}>{item}</li>)}</ul>}
+                    {section.steps && <ol>{section.steps.map((item) => <li key={item}>{item}</li>)}</ol>}
+                    {section.architecture && <dl className="architecture-list">
+                        {section.architecture.map(([component, detail]) => (
+                            <div key={component}><dt>{component}</dt><dd>{detail}</dd></div>
+                        ))}
+                    </dl>}
+                </section>
+            ))}
             <div className="links">
                 {project.links.map((link) => (
                     <a key={link.url} href={link.url} target="_blank" rel="noreferrer">

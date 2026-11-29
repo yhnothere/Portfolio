@@ -1,5 +1,66 @@
 export const projects = [
 {
+    id: "daily-code",
+    fileName: "daily-code.project.md",
+    title: "Daily Code",
+    tagline: "AI-assisted coding practice with execution-validated questions and Kubernetes Jobs",
+    stack: ["React", "TypeScript", "FastAPI", "PostgreSQL", "Docker Compose", "Kubernetes (kind)", "Calico", "Qwen / Llama"],
+    description: `A personal coding platform designed to make consistent practice approachable. Learners can follow a daily challenge or choose a topic-based side quest, solve it in Python, C++ or Java, and earn credit toward the same daily streak.
+
+The central engineering feature is an AI question-generation pipeline that checks reference implementations in isolated execution environments before making an exercise available. Visible grading cases and guided AI coaching help learners understand their results.`,
+    links: [],
+    video: { type: "drive", driveFileId: "1uiGzX_iH-SsKHbiIPkKPOChP2nhFrLNN" },
+    sections: [
+        {
+            title: "The learning experience",
+            bullets: [
+                "Daily challenges and topic practice in Arrays, Hashmaps, and Searching & Sorting, with Easy and Medium options.",
+                "Python, C++ and Java editors with language-server support, saved drafts, submission history and per-case execution timings.",
+                "Seven visible grading cases for generated questions. Accepted submissions from either route count toward one streak day, using a Singapore-midnight reset.",
+                "Local AI coaching for partial hints and code-specific complexity explanations, with response validation and guardrails against complete solutions."
+            ]
+        },
+        {
+            title: "Generation pipeline",
+            body: "Generation runs in the background with progress updates. A candidate is published only after its validation checks pass.",
+            steps: [
+                "Generate a structured problem, examples, an efficient reference implementation and a separate brute-force implementation.",
+                "Check the response format, Python syntax and required entry point without executing generated code on the host.",
+                "Run both implementations on seven grading inputs and seven additional validation inputs in isolated containers or Kubernetes Jobs.",
+                "Compare all 14 results and verify the stated example outputs. Reject execution failures, disagreements and invalid outputs.",
+                "Feed rejection details into a bounded repair loop: at most three attempts, with a fallback model on the final attempt.",
+                "Save validated questions and private audit records in PostgreSQL. Keep reference code out of public API responses and coach context."
+            ]
+        },
+        {
+            title: "Docker and Kubernetes architecture",
+            body: "The application runs in a local, single-node kind cluster. Docker Compose manages the AI inference containers outside Kubernetes.",
+            architecture: [
+                ["Frontend", "React and Monaco, served by nginx in a Deployment; local port-forward access."],
+                ["Backend", "FastAPI Deployment and Service, with schema initialization and readiness/liveness probes."],
+                ["Storage", "PostgreSQL StatefulSet and persistent volume for questions and submission history."],
+                ["Execution", "Short-lived Jobs in a separate runner namespace, with deadlines, resource limits, non-root execution and automatic cleanup."],
+                ["Isolation", "Calico-enforced deny-all runner NetworkPolicy, checked with reachable positive controls before execution is enabled."],
+                ["Local inference", "Qwen2.5-Coder-7B with a Llama 3.1 8B fallback, served through llama.cpp on a private Docker network."]
+            ]
+        },
+        {
+            title: "Validation and engineering lessons",
+            bullets: [
+                "A live generated Hashmaps exercise passed 14 differential comparisons across four real Kubernetes Jobs. Earlier candidates were rejected for invalid Python and disagreement between implementations.",
+                "Automated tests cover rejected candidates, bounded retries, private reference-data handling, history integration, runner cleanup and backup validation. Frontend type checks and production builds were also run.",
+                "Diagnosed a case where model health checks passed on Windows but failed inside Kubernetes: the Pod address range overlapped Docker Desktop's host address. Private Docker-network endpoints restored the connection path without replacing the database.",
+                "Added Windows launchers for Docker readiness and app startup, service-status reporting, and versioned database backup/restore with a pre-restore safety backup."
+            ]
+        },
+        {
+            title: "Scope and tradeoffs",
+            body: "This is a personal local application, not a public multi-user judge. Execution checks establish consistency, not proof of correctness, optimality or independence between AI-written solutions. The runner's result protocol is not tamper-proof. Generation currently uses one backend process; restarting it interrupts in-flight work. The initial question format accepts an integer list and returns one integer."
+        }
+    ]
+},
+
+{
     id: "3d-game-engine",
     fileName: "3d-game-engine.project.md",
     title: "Alchemication",

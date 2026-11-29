@@ -65,3 +65,16 @@ body { margin: 0; font-family: "Cascadia Code", "Fira Code", monospace; }
 .video-placeholder { font-style: italic; color: #666; }
 
 .empty-state { color: #666; }
+
+.project-section { max-width: 960px; margin-top: 32px; line-height: 1.75; overflow-wrap: anywhere; }
+.project-section h2 { color: #9cdcfe; font-size: 18px; font-weight: 400; padding-bottom: 8px; border-bottom: 1px solid #333; }
+.project-section li { margin-bottom: 12px; padding-left: 4px; }
+.project-section ul, .project-section ol { padding-left: 24px; }
+.architecture-list { border: 1px solid #333; border-radius: 6px; margin: 16px 0; }
+.architecture-list > div { display: grid; grid-template-columns: 145px minmax(0, 1fr); gap: 18px; padding: 14px 16px; }
+.architecture-list > div + div { border-top: 1px solid #333; }
+.architecture-list dt { color: #4ec9b0; font-weight: 600; }
+.architecture-list dd { margin: 0; }
+@media (max-width: 800px) {
+    .architecture-list > div { grid-template-columns: 1fr; gap: 4px; }
+}

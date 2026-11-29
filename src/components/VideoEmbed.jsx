@@ -27,5 +27,5 @@ export default function VideoEmbed({ video }) {
             </div>
         );
     }
-    return <p className="video-placeholder">No demo video linked yet.</p>;
+    return <p className="video-placeholder">{video.placeholder || "No demo video linked yet."}</p>;
 }
