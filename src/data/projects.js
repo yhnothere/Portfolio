@@ -8,7 +8,9 @@ export const projects = [
     description: `A personal coding platform designed to make consistent practice approachable. Learners can follow a daily challenge or choose a topic-based side quest, solve it in Python, C++ or Java, and earn credit toward the same daily streak.
 
 The central engineering feature is an AI question-generation pipeline that checks reference implementations in isolated execution environments before making an exercise available. Visible grading cases and guided AI coaching help learners understand their results.`,
-    links: [],
+    links: [
+      { label: "GitHub", url: "https://github.com/yhnothere/Daily-Code" },
+    ],
     video: { type: "drive", driveFileId: "1uiGzX_iH-SsKHbiIPkKPOChP2nhFrLNN" },
     sections: [
         {
