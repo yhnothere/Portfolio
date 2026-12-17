@@ -92,6 +92,12 @@ function ProjectContent({ project }) {
                 </span>
                 ))}
             </div>
+            {project.preview && (
+                <a className="project-preview" href={project.preview.url} target="_blank" rel="noreferrer">
+                    <span>{project.preview.label} &#8599;</span>
+                    <img src={project.preview.src} alt={project.preview.alt} />
+                </a>
+            )}
             <VideoEmbed video={project.video} />
             <p className="description">{project.description}</p>
             {project.sections?.map((section) => (

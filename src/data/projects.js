@@ -1,4 +1,35 @@
+import splitUpPreview from "../assets/splitup.png";
+
+const splitUpUrl = "https://splitup-webapp.vercel.app/";
+
 export const projects = [
+{
+    id: "splitup",
+    fileName: "splitup.project.md",
+    title: "SplitUp",
+    tagline: "Account-free bill splitting with receipt scanning and PayNow QR codes",
+    stack: ["React", "JavaScript", "Tesseract.js", "Web Crypto API", "Vercel"],
+    description: "I built SplitUp so friends could settle a shared meal without signing up or keeping a running balance. One person scans the receipt, assigns each dish to the people who shared it and sends a single link to the group. Each friend picks their name to see their share and an optional PayNow QR code.",
+    links: [
+      { label: "Live app", url: splitUpUrl },
+    ],
+    preview: {
+        src: splitUpPreview,
+        alt: "SplitUp sample dinner showing item assignments and a S$72.60 bill divided among four friends",
+        url: splitUpUrl,
+        label: "Try the sample bill",
+    },
+    sections: [
+        {
+            title: "How it works",
+            bullets: [
+                "Receipt scanning runs in the browser. The app corrects perspective and compares OCR results against the printed total so users can review likely mistakes.",
+                "The app distributes charges and discounts proportionally. For overseas meals, it converts the total to SGD and allocates rounding differences so every cent is accounted for.",
+                "Each link carries an encrypted bill snapshot and its key. Anyone with the link can view the split, while the receipt image stays on the original device."
+            ]
+        }
+    ],
+},
 {
     id: "daily-code",
     fileName: "daily-code.project.md",
